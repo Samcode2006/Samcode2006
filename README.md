@@ -1,17 +1,17 @@
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Hi+there+I'm+Samarth+%F0%9F%91%8B;Full-Stack+Web+%26+Mobile+Developer;IoT+Hardware+Prototyper;Hackathon+Builder+%26+Security+Enthusiast" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1000&color=38BDF8&center=true&vCenter=true&width=650&lines=Full-Stack+Web+%26+Mobile+Developer;IoT+Hardware+Prototyper;Hackathon+Builder+%26+Security+Enthusiast" alt="Typing SVG" />
 </div>
 
 ---
 
-###  About Me & Current Focus
--  **Currently building:** TRAIL-SOC a Tool Run-Time and Authorization Ledger for SOC agents 
--  **Exploring:** Applied cryptography, Linux internals, and containerized CI/CD pipelines
--  **What I do:** End-to-end rapid prototyping—from wiring microcontrollers and sensors to deploying full-stack web and mobile apps
+### About Me & Current Focus
+- **Currently building:** TRAIL-SOC, a Tool Run-Time and Authorization Ledger for SOC agents
+- **Exploring:** Applied cryptography, Linux internals, and containerized CI/CD pipelines
+- **What I do:** End-to-end rapid prototyping—from wiring microcontrollers and sensors to deploying full-stack web and mobile apps
 
 ---
 
-### 🛠️ Tech Stack & Tools
+### Tech Stack & Tools
 
 **Frontend & Mobile**
 <p>
@@ -30,7 +30,7 @@
 
 ---
 
-### 📌 Featured Projects
+### Featured Projects
 - **TimberByte:** IoT unauthorized tree-logging detection hardware (`ESP32`, `MPU-6050`, `NEO-M8N GPS`) paired with a Flutter real-time alert app.
 - **Faculty Research Paper Repository:** Full-stack academic analytics portal (`React`, `Supabase`) tracking citations, h-index, and Scopus/WoS metrics.
 - **F1 Race Predictor:** Telemetry ingestion and race outcome prediction platform powered by `FastF1`, `FastAPI`, and `React`.
@@ -38,14 +38,14 @@
 
 ---
 
-### 📊 GitHub Activity
+### GitHub Activity
 <div align="center">
   <img src="https://streak-stats.demolab.com?user=Samcode2006&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 </div>
 
 ---
 
-### 🐍 Contribution Snake
+### Contribution Snake
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Samcode2006/Samcode2006/output/github-snake-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Samcode2006/Samcode2006/output/github-snake.svg" />
