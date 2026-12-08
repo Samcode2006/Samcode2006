@@ -40,8 +40,7 @@
 
 ### 📊 GitHub Activity
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Samcode2006&show_icons=true&theme=tokyonight&hide_border=true" alt="Samarth's GitHub Stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Samcode2006&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
+  <img src="https://streak-stats.demolab.com?user=Samcode2006&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 </div>
 
 ---
