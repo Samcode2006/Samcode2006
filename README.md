@@ -1,13 +1,7 @@
-<div align="center">
-  <img src="assets/terminal-header.svg" alt="visitor@samcode2006:~$ welcome" width="100%" />
-</div>
-
-<br/>
-
 <table>
   <tr>
     <td width="250" align="center" valign="middle">
-      <img src="https://github.com/Samcode2006.png" width="220" alt="Samcode2006 avatar" />
+      <img src="gojo.png" width="220" alt="Samcode2006 avatar" />
     </td>
     <td valign="middle">
 <pre>
@@ -16,12 +10,11 @@
 <b>Role</b>       : Full-Stack Web &amp; Mobile Developer
 <b>Hardware</b>   : IoT Prototyper (ESP32, sensors, GPS)
 <b>Shell</b>      : Hackathon Builder &amp; Security Enthusiast
-<b>Building</b>   : TRAIL-SOC
-<b>Exploring</b>  : Applied cryptography, Linux internals,
-              containerized CI/CD
-<b>Editor</b>     : VS Code
+<b>Building</b>   : TRAIL-SOC - Tool Run-Time & Authorization  
+             Ledger for SOC agents
+<b>Exploring</b>  : Applied cryptography, Linux internals, 
+             containerized CI/CD
 <b>Languages</b>  : Python, JavaScript, C/C++, Dart
-<b>Theme</b>      : Limitless (blue / white / black)
 </pre>
     </td>
   </tr>
@@ -52,7 +45,7 @@ visitor@samcode2006:~$ ls stack/
 
 **backend-cloud/**
 <p>
-  <img src="https://skillicons.dev/icons?i=fastapi,python,nodejs,express,postgres,supabase,mongodb,aws,vercel&theme=dark" alt="Backend & Cloud" />
+  <img src="https://skillicons.dev/icons?i=fastapi,python,nodejs,express,postgres,supabase,mongodb,vercel&theme=dark" alt="Backend & Cloud" />
 </p>
 
 **systems-hardware-devops/**
