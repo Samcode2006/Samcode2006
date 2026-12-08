@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td width="250" align="center" valign="middle">
-      <img src="gojo.png" width="220" alt="Samcode2006 avatar" />
+      <img src="ascii-art.png" width="220" alt="Samcode2006 avatar" />
     </td>
     <td valign="middle">
 <pre>
