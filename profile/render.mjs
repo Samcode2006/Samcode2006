@@ -707,7 +707,8 @@ for (const mode of ['light', 'dark']) {
     await fs.writeFile(path.join(cardsDir, `project-${i + 1}-${mode}.svg`), await renderProject(config.projects[i], mode, i));
   }
   for (let i = 0; i < config.links.length; i++) {
-    await fs.writeFile(path.join(cardsDir, `link-${i + 1}-${mode}.svg`), await renderLink(config.links[i], mode));
+    const slug = config.links[i].name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    await fs.writeFile(path.join(cardsDir, `link-${slug}-${mode}.svg`), await renderLink(config.links[i], mode));
   }
 }
 
@@ -742,7 +743,10 @@ ${pic('projects-heading', 'Projects', '100%')}
 ${projectRows.join('\n')}
 
 <p align="center">
-  ${config.links.map((l, i) => `<a href="${esc(l.url)}">${pic(`link-${i + 1}`, l.name, `${Math.floor(94 / config.links.length)}%`)}</a>`).join('\n  ')}
+  ${config.links.map(l => {
+    const slug = l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    return `<a href="${esc(l.url)}">${pic(`link-${slug}`, l.name, `${Math.floor(94 / config.links.length)}%`)}</a>`;
+  }).join('\n  ')}
 </p>
 
 ${pic('footer', 'Git Push Footer', '100%')}
@@ -761,9 +765,10 @@ for (let i = 0; i < config.projects.length; i += 2) {
   previewProjectRows.push(`<div class="row"${center}>\n      ${items}\n    </div>`);
 }
 
-const previewLinks = config.links.map((l, i) =>
-  `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><img data-card="link-${i + 1}" src="profile/cards/link-${i + 1}-light.svg" alt="${esc(l.name)}" /></a>`
-).join('\n      ');
+const previewLinks = config.links.map(l => {
+  const slug = l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer"><img data-card="link-${slug}" src="profile/cards/link-${slug}-light.svg" alt="${esc(l.name)}" /></a>`;
+}).join('\n      ');
 
 const previewHtml = `<!doctype html>
 <html lang="en">

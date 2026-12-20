@@ -28,11 +28,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Samcode2006"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img alt="GitHub" src="profile/cards/link-1-light.svg" width="18%"></picture></a>
-  <a href="https://www.linkedin.com/in/samarth-s-ab7439321/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img alt="LinkedIn" src="profile/cards/link-2-light.svg" width="18%"></picture></a>
-  <a href="https://samcode-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img alt="Portfolio" src="profile/cards/link-3-light.svg" width="18%"></picture></a>
-  <a href="https://drive.google.com/file/d/1nHpurO44NEbEpH7u_vG14Ebacs3NnKss/view?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img alt="Resume" src="profile/cards/link-4-light.svg" width="18%"></picture></a>
-  <a href="mailto:samarthsuresh06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-5-dark.svg"><img alt="Email" src="profile/cards/link-5-light.svg" width="18%"></picture></a>
+  <a href="https://github.com/Samcode2006"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg"><img alt="GitHub" src="profile/cards/link-github-light.svg" width="18%"></picture></a>
+  <a href="https://www.linkedin.com/in/samarth-s-ab7439321/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg"><img alt="LinkedIn" src="profile/cards/link-linkedin-light.svg" width="18%"></picture></a>
+  <a href="https://samcode-portfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-portfolio-dark.svg"><img alt="Portfolio" src="profile/cards/link-portfolio-light.svg" width="18%"></picture></a>
+  <a href="https://drive.google.com/file/d/1nHpurO44NEbEpH7u_vG14Ebacs3NnKss/view?usp=sharing"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-resume-dark.svg"><img alt="Resume" src="profile/cards/link-resume-light.svg" width="18%"></picture></a>
+  <a href="mailto:samarthsuresh06@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg"><img alt="Email" src="profile/cards/link-email-light.svg" width="18%"></picture></a>
 </p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg"><img alt="Git Push Footer" src="profile/cards/footer-light.svg" width="100%"></picture>
