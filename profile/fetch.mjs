@@ -95,8 +95,23 @@ async function fetchWithGraphQL() {
     }
   }
 
-  const languages = [...langMap.values()].sort((a, b) => b.size - a.size);
-  const totalLangBytes = languages.reduce((s, l) => s + l.size, 0) || 1;
+  const sortedLangs = [...langMap.values()].sort((a, b) => b.size - a.size);
+  const totalLangBytes = sortedLangs.reduce((s, l) => s + l.size, 0) || 1;
+  const topLangs = sortedLangs.slice(0, 5);
+  const usedBytes = topLangs.reduce((s, l) => s + l.size, 0);
+  const otherBytes = Math.max(0, totalLangBytes - usedBytes);
+  const languages = topLangs.map(l => ({
+    name: l.name,
+    color: l.color,
+    pct: Math.max(1, Math.round((l.size / totalLangBytes) * 100))
+  }));
+  if (otherBytes > 0 && Math.round((otherBytes / totalLangBytes) * 100) >= 1) {
+    languages.push({
+      name: 'Other',
+      color: '#516B8C',
+      pct: Math.round((otherBytes / totalLangBytes) * 100)
+    });
+  }
   const days = user.contributionsCollection.contributionCalendar.weeks.flatMap(w => w.contributionDays);
   const recentCommits = await fetchRecentCommits(username);
 
@@ -112,11 +127,7 @@ async function fetchWithGraphQL() {
       repos: user.repositories.totalCount,
       followers: user.followers.totalCount
     },
-    languages: languages.slice(0, 6).map(l => ({
-      name: l.name,
-      color: l.color,
-      pct: Math.max(1, Math.round((l.size / totalLangBytes) * 100))
-    })),
+    languages,
     totalContributions: user.contributionsCollection.contributionCalendar.totalContributions,
     recentCommits,
     days
@@ -136,7 +147,9 @@ async function fetchRecentCommits(login) {
       { headers }
     );
     if (!reposRes.ok) return [];
-    const repos = (await reposRes.json()).filter(r => !r.fork).slice(0, 6);
+    const repos = (await reposRes.json())
+      .filter(r => !r.fork && r.name.toLowerCase() !== login.toLowerCase())
+      .slice(0, 6);
 
     const lists = await Promise.all(
       repos.map(async repo => {
