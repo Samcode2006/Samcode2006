@@ -1,0 +1,117 @@
+{
+  "username": "Samcode2006",
+  "headerName": "SAMCODE",
+  "role": "Full-Stack Web & Mobile Developer",
+  "location": "Mysuru, Karnataka, India",
+  "avatarPath": "profile/avatar.jpg",
+  "theme": {
+    "light": {
+      "bg": "#F2F7FC",
+      "border": "#CFE0F5",
+      "text": "#0A1628",
+      "muted": "#516B8C",
+      "levels": ["#E4EEF9", "#B3D7FF", "#5EAFFF", "#1E88E5", "#0B4F9C"],
+      "avatarShades": ["#E4EEF9", "#CFE4FC", "#A6CEFA", "#74B4F7", "#4196F0", "#1C74D4", "#0B4F9C"]
+    },
+    "dark": {
+      "bg": "#090F18",
+      "border": "#1B2D47",
+      "text": "#F0F6FC",
+      "muted": "#8EA8C7",
+      "levels": ["#131F30", "#153E6E", "#1B6BC4", "#2699FF", "#74C8FF"],
+      "avatarShades": ["#131F30", "#162A45", "#194375", "#1B6BC4", "#2699FF", "#5EB8FF", "#B8E3FF"]
+    }
+  },
+  "about": [
+    {
+      "message": "feat: building TRAIL-SOC authorization ledger for SOC agents",
+      "date": "today"
+    },
+    {
+      "message": "chore: exploring applied cryptography, Linux internals & CI/CD",
+      "date": "this week"
+    },
+    {
+      "message": "ship: taskflow-ci-cd containerized dashboard with Playwright E2E",
+      "date": "last month"
+    },
+    {
+      "message": "init: started building full-stack, mobile & ESP32 IoT systems",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "React", "icon": "react" },
+    { "name": "Vite", "icon": "vite" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "Tailwind", "icon": "tailwindcss" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Dart", "icon": "dart" },
+    { "name": "FastAPI", "icon": "fastapi" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "PostgreSQL", "icon": "postgresql" },
+    { "name": "Supabase", "icon": "supabase" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Linux", "icon": "linux" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Docker", "icon": "docker" },
+    { "name": "Arduino", "icon": "arduino" }
+  ],
+  "projects": [
+    {
+      "name": "TimberByte",
+      "url": "https://github.com/Samcode2006/TimberByte",
+      "description": "IoT unauthorized tree-logging detection hardware (ESP32, MPU-6050, GPS) with a Flutter real-time alert app.",
+      "language": "Dart",
+      "languageColor": "#0175C2",
+      "tags": ["ESP32", "IoT", "Flutter"]
+    },
+    {
+      "name": "axyra",
+      "url": "https://github.com/Samcode2006/axyra",
+      "description": "Multi-Tenant Infra Platform built for scalable cloud infrastructure management.",
+      "language": "Go",
+      "languageColor": "#00ADD8",
+      "tags": ["Go", "Infra", "Multi-Tenant"]
+    },
+    {
+      "name": "TRAIL-SOC",
+      "url": "https://github.com/Samcode2006/TRAIL-SOC",
+      "description": "Tool Run-Time and Authorization Ledger for autonomous SOC agents.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["SOC", "Security", "Ledger"]
+    },
+    {
+      "name": "soc-incident-tracker",
+      "url": "https://github.com/Samcode2006/soc-incident-tracker",
+      "description": "Security Operations Center incident tracking dashboard built with React.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["React", "SOC", "Tracker"]
+    },
+    {
+      "name": "f1-race-predictor",
+      "url": "https://f1-prediction-python-7zpf.vercel.app/dashboard",
+      "description": "Live telemetry ingestion and race outcome prediction dashboard powered by FastF1, FastAPI, and React.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["FastAPI", "FastF1", "Vercel"]
+    },
+    {
+      "name": "my-skill-track",
+      "url": "https://my-skill-track.vercel.app/",
+      "description": "React task & duration tracker with Groq AI insights, built for learning Docker, Jenkins, and Kubernetes.",
+      "language": "JavaScript",
+      "languageColor": "#F7DF1E",
+      "tags": ["React", "Groq AI", "Vercel"]
+    }
+  ],
+  "links": [
+    { "name": "GitHub", "icon": "github", "url": "https://github.com/Samcode2006" },
+    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/samarth-s-ab7439321/" },
+    { "name": "Portfolio", "icon": "safari", "url": "https://samcode-portfolio.vercel.app/" },
+    { "name": "Email", "icon": "gmail", "url": "mailto:samarthsuresh06@gmail.com" }
+  ]
+}
