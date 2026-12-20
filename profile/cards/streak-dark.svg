@@ -27,7 +27,7 @@ text { font-family: 'JBMono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     <text x="66" y="286" font-size="17" fill="#8EA8C7">longest streak: 4 days, 16 May 2026 – 19 May 2026</text>
   
     <g transform="translate(968, 70)">
-      <text x="0" y="0" font-size="36" font-weight="700" fill="#F0F6FC">291</text>
+      <text x="0" y="0" font-size="36" font-weight="700" fill="#F0F6FC">293</text>
       <text x="0" y="26" font-size="17" fill="#8EA8C7">total contributions</text>
       <text x="0" y="46" font-size="14" fill="#8EA8C7">22 Dec 2025 – 20 Dec 2026</text>
       <line x1="0" y1="62" x2="270" y2="62" stroke="#1B2D47" stroke-width="1"/>
