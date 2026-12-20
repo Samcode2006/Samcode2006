@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Samcode2006 Profile Preview</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; padding: 24px; background: #ffffff; color: #111; }
+    body.dark { background: #0d1117; color: #e6edf3; }
+    .container { max-width: 896px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; justify-content: space-between; gap: 2%; }
+    img { width: 100%; height: auto; display: block; }
+    .half { width: 49%; display: block; transition: transform 0.15s ease; }
+    .btn { width: 23%; display: block; transition: transform 0.15s ease; }
+    a.half:hover, a.btn:hover { transform: translateY(-2px); }
+    button { margin-bottom: 16px; padding: 8px 14px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div><button onclick="toggleTheme()">Toggle Light / Dark</button></div>
+    <img data-card="header" src="profile/cards/header-light.svg" />
+    <img data-card="about" src="profile/cards/about-light.svg" />
+    <img data-card="stack" src="profile/cards/stack-light.svg" />
+    <div class="row">
+      <div class="half"><img data-card="stats" src="profile/cards/stats-light.svg" /></div>
+      <div class="half"><img data-card="languages" src="profile/cards/languages-light.svg" /></div>
+    </div>
+    <img data-card="streak" src="profile/cards/streak-light.svg" />
+    <img data-card="projects-heading" src="profile/cards/projects-heading-light.svg" />
+    <div class="row">
+      <a class="half" href="https://github.com/Samcode2006/TimberByte" target="_blank" rel="noopener noreferrer"><img data-card="project-1" src="profile/cards/project-1-light.svg" alt="TimberByte" /></a>
+      <a class="half" href="https://github.com/Samcode2006/axyra" target="_blank" rel="noopener noreferrer"><img data-card="project-2" src="profile/cards/project-2-light.svg" alt="axyra" /></a>
+    </div>
+    <div class="row">
+      <a class="half" href="https://github.com/Samcode2006/TRAIL-SOC" target="_blank" rel="noopener noreferrer"><img data-card="project-3" src="profile/cards/project-3-light.svg" alt="TRAIL-SOC" /></a>
+      <a class="half" href="https://github.com/Samcode2006/soc-incident-tracker" target="_blank" rel="noopener noreferrer"><img data-card="project-4" src="profile/cards/project-4-light.svg" alt="soc-incident-tracker" /></a>
+    </div>
+    <div class="row">
+      <a class="half" href="https://f1-prediction-python-7zpf.vercel.app/dashboard" target="_blank" rel="noopener noreferrer"><img data-card="project-5" src="profile/cards/project-5-light.svg" alt="f1-race-predictor" /></a>
+      <a class="half" href="https://my-skill-track.vercel.app/" target="_blank" rel="noopener noreferrer"><img data-card="project-6" src="profile/cards/project-6-light.svg" alt="my-skill-track" /></a>
+    </div>
+    <div class="row">
+      <a class="btn" href="https://github.com/Samcode2006" target="_blank" rel="noopener noreferrer"><img data-card="link-1" src="profile/cards/link-1-light.svg" alt="GitHub" /></a>
+      <a class="btn" href="https://www.linkedin.com/in/samarth-s-ab7439321/" target="_blank" rel="noopener noreferrer"><img data-card="link-2" src="profile/cards/link-2-light.svg" alt="LinkedIn" /></a>
+      <a class="btn" href="https://samcode-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer"><img data-card="link-3" src="profile/cards/link-3-light.svg" alt="Portfolio" /></a>
+      <a class="btn" href="mailto:samarthsuresh06@gmail.com" target="_blank" rel="noopener noreferrer"><img data-card="link-4" src="profile/cards/link-4-light.svg" alt="Email" /></a>
+    </div>
+    <img data-card="footer" src="profile/cards/footer-light.svg" />
+  </div>
+  <script>
+    let mode = 'light';
+    function toggleTheme() {
+      mode = mode === 'light' ? 'dark' : 'light';
+      document.body.classList.toggle('dark', mode === 'dark');
+      document.querySelectorAll('img[data-card]').forEach(img => {
+        img.src = `profile/cards/${img.dataset.card}-${mode}.svg`;
+      });
+    }
+  </script>
+</body>
+</html>
