@@ -121,6 +121,9 @@ function iconPath(slug) {
   if (slug === 'linkedin') {
     return `<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="currentColor" />`;
   }
+  if (slug === 'resume') {
+    return `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L17.5 8H14V4.5zM8 12h8v1.8H8V12zm0 3.6h8v1.8H8v-1.8zm0-7.2h4v1.8H8V8.4z" fill="currentColor" />`;
+  }
   const key = 'si' + slug.charAt(0).toUpperCase() + slug.slice(1);
   const icon = simpleIcons[key];
   if (icon) return `<path d="${icon.path}" fill="currentColor" />`;
@@ -739,7 +742,7 @@ ${pic('projects-heading', 'Projects', '100%')}
 ${projectRows.join('\n')}
 
 <p align="center">
-  ${config.links.map((l, i) => `<a href="${esc(l.url)}">${pic(`link-${i + 1}`, l.name, '23%')}</a>`).join('\n  ')}
+  ${config.links.map((l, i) => `<a href="${esc(l.url)}">${pic(`link-${i + 1}`, l.name, `${Math.floor(94 / config.links.length)}%`)}</a>`).join('\n  ')}
 </p>
 
 ${pic('footer', 'Git Push Footer', '100%')}
@@ -774,7 +777,7 @@ const previewHtml = `<!doctype html>
     .row { display: flex; justify-content: space-between; gap: 2%; }
     img { width: 100%; height: auto; display: block; }
     .half { width: 49%; display: block; transition: transform 0.15s ease; }
-    .btn { width: 23%; display: block; transition: transform 0.15s ease; }
+    .btn { flex: 1; display: block; transition: transform 0.15s ease; }
     a.half:hover, a.btn:hover { transform: translateY(-2px); }
     button { margin-bottom: 16px; padding: 8px 14px; cursor: pointer; }
   </style>
