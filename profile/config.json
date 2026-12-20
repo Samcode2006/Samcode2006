@@ -109,10 +109,10 @@
     }
   ],
   "links": [
-    { "name": "GitHub", "icon": "github", "url": "https://github.com/Samcode2006" },
-    { "name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/samarth-s-ab7439321/" },
-    { "name": "Portfolio", "icon": "safari", "url": "https://samcode-portfolio.vercel.app/" },
-    { "name": "Resume", "icon": "resume", "url": "https://drive.google.com/file/d/1nHpurO44NEbEpH7u_vG14Ebacs3NnKss/view?usp=sharing" },
-    { "name": "Email", "icon": "gmail", "url": "mailto:samarthsuresh06@gmail.com" }
+    { "name": "GitHub", "sub": "@Samcode2006", "icon": "github", "url": "https://github.com/Samcode2006" },
+    { "name": "LinkedIn", "sub": "in/samarth-s", "icon": "linkedin", "url": "https://www.linkedin.com/in/samarth-s-ab7439321/" },
+    { "name": "Portfolio", "sub": "samcode.vercel", "icon": "safari", "url": "https://samcode-portfolio.vercel.app/" },
+    { "name": "Resume", "sub": "View PDF", "icon": "resume", "url": "https://drive.google.com/file/d/1nHpurO44NEbEpH7u_vG14Ebacs3NnKss/view?usp=sharing" },
+    { "name": "Email", "sub": "samarthsuresh06", "icon": "gmail", "url": "mailto:samarthsuresh06@gmail.com" }
   ]
 }
