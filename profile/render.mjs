@@ -293,7 +293,7 @@ async function renderHeader(mode) {
 
   const promptText = `~/${config.username.toLowerCase()} $ whoami`;
   const handleText = `@${config.username}`;
-  const cursorX = nx + handleText.length * 12.2 + 10;
+  const cursorX = nx - 12 + handleText.length * 13.4 + 10;
 
   const defs = `
     <defs>
@@ -319,13 +319,13 @@ async function renderHeader(mode) {
     ${defs}
     <rect x="1" y="1" width="1278" height="418" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
     ${avatarSvg}
-    <text x="${nx - 12}" y="48" font-size="16" fill="${t.muted}">${esc(promptText)}</text>
+    <text x="${nx - 12}" y="48" font-size="20" fill="${t.muted}">${esc(promptText)}</text>
     ${nameSvg}
-    <text x="${nx - 12}" y="294" font-size="28" font-weight="700" fill="${t.text}">${esc(config.role)}</text>
-    <rect x="${nx - 12}" y="317" width="13" height="13" rx="3" fill="${t.levels[3]}"/>
-    <text x="${nx + 10}" y="330" font-size="19" fill="${t.muted}">${esc(config.location)}</text>
-    <text x="${nx - 12}" y="368" font-size="19" font-weight="700" fill="${t.levels[3]}">${esc(handleText)}</text>
-    <rect x="${cursorX}" y="351" width="10" height="20" rx="2" fill="${t.levels[4]}" class="cursor"/>
+    <text x="${nx - 12}" y="296" font-size="32" font-weight="700" fill="${t.text}">${esc(config.role)}</text>
+    <rect x="${nx - 12}" y="319" width="14" height="14" rx="3" fill="${t.levels[3]}"/>
+    <text x="${nx + 12}" y="333" font-size="22" fill="${t.muted}">${esc(config.location)}</text>
+    <text x="${nx - 12}" y="373" font-size="22" font-weight="700" fill="${t.levels[3]}">${esc(handleText)}</text>
+    <rect x="${cursorX}" y="354" width="11" height="22" rx="2" fill="${t.levels[4]}" class="cursor"/>
   `;
   return wrapSvg(1280, 420, body, css, promptText + config.role + config.location + handleText);
 }
@@ -336,33 +336,33 @@ async function renderAbout(mode) {
   const entries = (ghData.recentCommits && ghData.recentCommits.length > 0)
     ? ghData.recentCommits.slice(0, 5)
     : config.about;
-  const h = 92 + entries.length * 56;
+  const h = 98 + entries.length * 60;
   let rows = '';
   let textAll = 'git log --graph --oneline --decorate (HEAD -> main)';
   entries.forEach((item, i) => {
-    const y = 104 + i * 56;
+    const y = 114 + i * 60;
     const hash = item.hash || shortHash(item.message);
     const isHead = i === 0;
-    const maxMsg = isHead ? 54 : 74;
+    const maxMsg = isHead ? 42 : 58;
     const label = item.repo ? `${item.repo}: ${item.message}` : item.message;
     const msg = label.length > maxMsg ? label.slice(0, maxMsg - 3).trimEnd() + '...' : label;
     const delay = (i * 0.24).toFixed(2);
     textAll += hash + msg + item.date;
 
     const headBadge = isHead
-      ? `<rect x="172" y="${y - 18}" width="144" height="24" rx="12" fill="${t.levels[0]}" stroke="${t.levels[3]}" stroke-width="1.5"/>
-         <text x="244" y="${y - 1}" font-size="13" font-weight="700" text-anchor="middle" fill="${t.levels[mode === 'dark' ? 4 : 4]}">(HEAD -&gt; main)</text>`
+      ? `<rect x="184" y="${y - 21}" width="168" height="28" rx="14" fill="${t.levels[0]}" stroke="${t.levels[3]}" stroke-width="1.5"/>
+         <text x="268" y="${y - 2}" font-size="15" font-weight="700" text-anchor="middle" fill="${t.levels[mode === 'dark' ? 4 : 4]}">(HEAD -&gt; main)</text>`
       : '';
-    const msgX = isHead ? 332 : 172;
+    const msgX = isHead ? 368 : 184;
     const dotFill = isHead ? t.levels[4] : t.levels[3 - Math.min(2, i - 1)];
 
     rows += `
       <g class="row" style="animation-delay:${delay}s">
-        <rect x="44" y="${y - 12}" width="14" height="14" rx="3" fill="${dotFill}"/>
-        <text x="76" y="${y - 1}" font-size="16" font-weight="700" fill="${t.levels[3]}">${esc(hash)}</text>
+        <rect x="44" y="${y - 14}" width="15" height="15" rx="3" fill="${dotFill}"/>
+        <text x="76" y="${y - 1}" font-size="20" font-weight="700" fill="${t.levels[3]}">${esc(hash)}</text>
         ${headBadge}
-        <text x="${msgX}" y="${y - 1}" font-size="16" fill="${t.text}">${esc(msg)}</text>
-        <text x="1236" y="${y - 1}" font-size="14" text-anchor="end" fill="${t.muted}">${esc(item.date)}</text>
+        <text x="${msgX}" y="${y - 1}" font-size="20" fill="${t.text}">${esc(msg)}</text>
+        <text x="1236" y="${y - 1}" font-size="17" text-anchor="end" fill="${t.muted}">${esc(item.date)}</text>
       </g>`;
   });
   const css = `
@@ -371,11 +371,11 @@ async function renderAbout(mode) {
   `;
   const body = `
     <rect x="1" y="1" width="1278" height="${h - 2}" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <rect x="36" y="34" width="12" height="12" rx="3" fill="${t.levels[1]}"/>
-    <rect x="54" y="34" width="12" height="12" rx="3" fill="${t.levels[2]}"/>
-    <rect x="72" y="34" width="12" height="12" rx="3" fill="${t.levels[3]}"/>
-    <text x="100" y="45" font-size="16" fill="${t.muted}">git log --graph --oneline --decorate</text>
-    <line x1="51" y1="104" x2="51" y2="${h - 44}" stroke="${t.levels[2]}" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
+    <rect x="36" y="36" width="13" height="13" rx="3" fill="${t.levels[1]}"/>
+    <rect x="56" y="36" width="13" height="13" rx="3" fill="${t.levels[2]}"/>
+    <rect x="76" y="36" width="13" height="13" rx="3" fill="${t.levels[3]}"/>
+    <text x="106" y="49" font-size="20" fill="${t.muted}">git log --graph --oneline --decorate</text>
+    <line x1="51" y1="114" x2="51" y2="${h - 46}" stroke="${t.levels[2]}" stroke-width="3" stroke-dasharray="4 6" stroke-linecap="round"/>
     ${rows}
   `;
   return wrapSvg(1280, h, body, css, textAll);
@@ -384,7 +384,7 @@ async function renderAbout(mode) {
 // Card 3: Stack (~/stack + count badge)
 async function renderStack(mode) {
   const t = config.theme[mode];
-  const cols = 8, tile = 136, gap = 14, ox = 46, oy = 74;
+  const cols = 8, tile = 136, gap = 14, ox = 46, oy = 82;
   const rowsCount = Math.ceil(config.stack.length / cols);
   const h = oy + rowsCount * (tile + gap) + 24;
   let tiles = '', textAll = `~/stack ${config.stack.length} tools`;
@@ -396,8 +396,8 @@ async function renderStack(mode) {
     tiles += `
       <g class="tile" style="animation-delay:${delay}s">
         <rect x="${x}" y="${y}" width="${tile}" height="${tile}" rx="12" fill="${t.levels[0]}" stroke="${t.border}"/>
-        <g transform="translate(${x + 52}, ${y + 28}) scale(1.35)" color="${t.levels[mode === 'dark' ? 3 : 4]}">${iconPath(s.icon)}</g>
-        <text x="${x + tile / 2}" y="${y + 106}" font-size="15" text-anchor="middle" fill="${t.text}">${esc(s.name)}</text>
+        <g transform="translate(${x + 52}, ${y + 26}) scale(1.35)" color="${t.levels[mode === 'dark' ? 3 : 4]}">${iconPath(s.icon)}</g>
+        <text x="${x + tile / 2}" y="${y + 108}" font-size="18" text-anchor="middle" fill="${t.text}">${esc(s.name)}</text>
       </g>`;
   });
   const css = `
@@ -406,8 +406,8 @@ async function renderStack(mode) {
   `;
   const body = `
     <rect x="1" y="1" width="1278" height="${h - 2}" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="46" y="45" font-size="18" font-weight="700" fill="${t.text}">~/stack</text>
-    <text x="1234" y="45" font-size="15" text-anchor="end" fill="${t.muted}">${config.stack.length} tools</text>
+    <text x="46" y="50" font-size="24" font-weight="700" fill="${t.text}">~/stack</text>
+    <text x="1234" y="50" font-size="18" text-anchor="end" fill="${t.muted}">${config.stack.length} tools</text>
     ${tiles}
   `;
   return wrapSvg(1280, h, body, css, textAll);
@@ -430,29 +430,29 @@ async function renderStats(mode) {
     const blocks = Math.max(1, Math.round((Math.log10(val + 1) / maxLog) * 9));
     textAll += label + val + sub;
     for (let b = 0; b < blocks; b++) {
-      const y = 248 - b * 17;
+      const y = 252 - b * 17;
       const isTop = b === blocks - 1;
       const fill = isTop ? t.levels[4] : t.levels[Math.min(3, 1 + Math.floor((b / Math.max(1, blocks - 1)) * 3))];
       bars += `<rect x="${x}" y="${y}" width="56" height="13" rx="3" fill="${fill}" class="blk" style="animation-delay:${(i * 0.1 + b * 0.045).toFixed(2)}s"/>`;
     }
-    bars += `<text x="${x + 28}" y="${248 - blocks * 17 - 4}" font-size="18" font-weight="700" text-anchor="middle" fill="${t.text}">${val}</text>`;
-    bars += `<text x="${x + 28}" y="284" font-size="14" text-anchor="middle" fill="${t.text}">${label}</text>`;
-    bars += `<text x="${x + 28}" y="304" font-size="12" text-anchor="middle" fill="${t.muted}">${sub}</text>`;
+    bars += `<text x="${x + 28}" y="${252 - blocks * 17 - 4}" font-size="22" font-weight="700" text-anchor="middle" fill="${t.text}">${val}</text>`;
+    bars += `<text x="${x + 28}" y="292" font-size="18" text-anchor="middle" fill="${t.text}">${label}</text>`;
+    bars += `<text x="${x + 28}" y="316" font-size="14" text-anchor="middle" fill="${t.muted}">${sub}</text>`;
   });
   const badge = ghData.isSample
-    ? `<rect x="498" y="24" width="96" height="24" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/><text x="546" y="40" font-size="11" text-anchor="middle" fill="${t.muted}">Sample data</text>`
+    ? `<rect x="498" y="24" width="96" height="24" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/><text x="546" y="40" font-size="12" text-anchor="middle" fill="${t.muted}">Sample data</text>`
     : '';
   const css = `
     .blk { animation: drop 11s ease-in-out infinite; }
     @keyframes drop { 0% { opacity: 0; transform: translateY(-10px); } 12%, 86% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; } }
   `;
   const body = `
-    <rect x="1" y="1" width="628" height="338" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="36" y="44" font-size="18" font-weight="700" fill="${t.text}">~/stats</text>
+    <rect x="1" y="1" width="628" height="348" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <text x="36" y="48" font-size="24" font-weight="700" fill="${t.text}">~/stats</text>
     ${badge}
     ${bars}
   `;
-  return wrapSvg(630, 340, body, css, textAll);
+  return wrapSvg(630, 350, body, css, textAll);
 }
 
 // Card 5: Languages (~/languages — cohesive monochrome Gojo Blue ramp!)
@@ -471,32 +471,32 @@ async function renderLanguages(mode) {
 
   let grid = '', legend = '', textAll = '~/languages Sample data';
   cells.forEach((c, i) => {
-    const x = 36 + (i % 10) * 24, y = 74 + Math.floor(i / 10) * 24;
+    const x = 36 + (i % 10) * 24, y = 80 + Math.floor(i / 10) * 24;
     grid += `<rect x="${x}" y="${y}" width="20" height="20" rx="3" fill="${c.color}" class="cell" style="animation-delay:${(i * 0.012).toFixed(3)}s"/>`;
   });
   ghData.languages.slice(0, 6).forEach((l, i) => {
     const color = ramp[Math.min(ramp.length - 1, i)];
-    const y = 96 + i * 36;
+    const y = 104 + i * 38;
     textAll += l.name + l.pct + '%';
-    legend += `<rect x="308" y="${y - 13}" width="16" height="16" rx="4" fill="${color}"/>
-      <text x="336" y="${y}" font-size="16" fill="${t.text}">${esc(l.name)}</text>
-      <text x="588" y="${y}" font-size="16" font-weight="700" text-anchor="end" fill="${t.levels[mode === 'dark' ? 3 : 4]}">${l.pct}%</text>`;
+    legend += `<rect x="306" y="${y - 16}" width="18" height="18" rx="4" fill="${color}"/>
+      <text x="336" y="${y}" font-size="20" fill="${t.text}">${esc(l.name)}</text>
+      <text x="588" y="${y}" font-size="20" font-weight="700" text-anchor="end" fill="${t.levels[mode === 'dark' ? 3 : 4]}">${l.pct}%</text>`;
   });
   const badge = ghData.isSample
-    ? `<rect x="498" y="24" width="96" height="24" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/><text x="546" y="40" font-size="11" text-anchor="middle" fill="${t.muted}">Sample data</text>`
+    ? `<rect x="498" y="24" width="96" height="24" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/><text x="546" y="40" font-size="12" text-anchor="middle" fill="${t.muted}">Sample data</text>`
     : '';
   const css = `
     .cell { animation: fillCell 12s ease-in-out infinite; }
     @keyframes fillCell { 0% { opacity: 0.12; } 15%, 86% { opacity: 1; } 96%, 100% { opacity: 0.12; } }
   `;
   const body = `
-    <rect x="1" y="1" width="628" height="338" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="36" y="44" font-size="18" font-weight="700" fill="${t.text}">~/languages</text>
+    <rect x="1" y="1" width="628" height="348" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <text x="36" y="48" font-size="24" font-weight="700" fill="${t.text}">~/languages</text>
     ${badge}
     ${grid}
     ${legend}
   `;
-  return wrapSvg(630, 340, body, css, textAll);
+  return wrapSvg(630, 350, body, css, textAll);
 }
 
 // Card 6: Streak (~/streak with month labels, legend, outlined longest streak, right-side vertical stats)
@@ -509,7 +509,7 @@ async function renderStreak(mode) {
   let grid = '';
   let monthLabels = '';
   let lastMonth = -1;
-  const gx = 38, gy = 90, cSize = 14, cStep = 17;
+  const gx = 38, gy = 98, cSize = 14, cStep = 17;
 
   days.forEach((d, i) => {
     const col = Math.floor(i / 7), row = i % 7;
@@ -517,7 +517,7 @@ async function renderStreak(mode) {
     if (row === 0 && d.date) {
       const m = parseInt(d.date.slice(5, 7), 10) - 1;
       if (m !== lastMonth) {
-        monthLabels += `<text x="${x}" y="78" font-size="12" fill="${t.muted}">${MONTHS[m]}</text>`;
+        monthLabels += `<text x="${x}" y="84" font-size="14" fill="${t.muted}">${MONTHS[m]}</text>`;
         lastMonth = m;
       }
     }
@@ -530,14 +530,14 @@ async function renderStreak(mode) {
 
   // Less -> more legend
   const legendSwatches = t.levels.map((col, i) =>
-    `<rect x="${86 + i * 19}" y="226" width="14" height="14" rx="3" fill="${col}"/>`
+    `<rect x="${92 + i * 20}" y="236" width="15" height="15" rx="3" fill="${col}"/>`
   ).join('');
   const legendSvg = `
-    <text x="${gx}" y="238" font-size="13" fill="${t.muted}">less</text>
+    <text x="${gx}" y="249" font-size="15" fill="${t.muted}">less</text>
     ${legendSwatches}
-    <text x="190" y="238" font-size="13" fill="${t.muted}">more</text>
-    <rect x="${gx}" y="260" width="15" height="15" rx="3" fill="${t.levels[4]}" stroke="${mode === 'dark' ? '#E6F4FF' : '#0A1628'}" stroke-width="1.2"/>
-    <text x="${gx + 26}" y="272" font-size="14" fill="${t.muted}">longest streak: ${streaks.longest} days, ${fmtDate(streaks.longestStart)} – ${fmtDate(streaks.longestEnd)}</text>
+    <text x="200" y="249" font-size="15" fill="${t.muted}">more</text>
+    <rect x="${gx}" y="272" width="16" height="16" rx="3" fill="${t.levels[4]}" stroke="${mode === 'dark' ? '#E6F4FF' : '#0A1628'}" stroke-width="1.2"/>
+    <text x="${gx + 28}" y="286" font-size="17" fill="${t.muted}">longest streak: ${streaks.longest} days, ${fmtDate(streaks.longestStart)} – ${fmtDate(streaks.longestEnd)}</text>
   `;
 
   const rangeText = `${fmtDate(firstDate)} – ${fmtDate(lastDate)}`;
@@ -545,7 +545,7 @@ async function renderStreak(mode) {
     ? `${fmtShortDate(streaks.currentStart)} – ${fmtShortDate(streaks.currentEnd)}`
     : 'no active streak';
   const badge = ghData.isSample
-    ? `<rect x="1146" y="24" width="96" height="24" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/><text x="1194" y="40" font-size="11" text-anchor="middle" fill="${t.muted}">Sample data</text>`
+    ? `<rect x="1146" y="24" width="96" height="24" rx="8" fill="${t.levels[0]}" stroke="${t.border}"/><text x="1194" y="40" font-size="12" text-anchor="middle" fill="${t.muted}">Sample data</text>`
     : '';
 
   const css = `
@@ -557,41 +557,41 @@ async function renderStreak(mode) {
   const textAll = `~/streak less more total contributions current streak longest streak no active streak days ${ghData.totalContributions} ${streaks.current} ${streaks.longest} ${rangeText} ${fmtDate(streaks.longestStart)} ${fmtDate(streaks.longestEnd)} ${curSub} ${MONTHS.join('')}`;
 
   const body = `
-    <rect x="1" y="1" width="1278" height="306" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="${gx}" y="44" font-size="18" font-weight="700" fill="${t.text}">~/streak</text>
+    <rect x="1" y="1" width="1278" height="324" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <text x="${gx}" y="48" font-size="24" font-weight="700" fill="${t.text}">~/streak</text>
     ${badge}
     ${monthLabels}
     ${grid}
     ${legendSvg}
-    <g transform="translate(968, 66)">
-      <text x="0" y="0" font-size="34" font-weight="700" fill="${t.text}">${ghData.totalContributions}</text>
-      <text x="0" y="24" font-size="14" fill="${t.muted}">total contributions</text>
-      <text x="0" y="42" font-size="12" fill="${t.muted}">${esc(rangeText)}</text>
-      <line x1="0" y1="58" x2="270" y2="58" stroke="${t.border}" stroke-width="1"/>
-      <text x="0" y="96" font-size="34" font-weight="700" fill="${t.text}">${streaks.current}</text>
-      <text x="0" y="118" font-size="14" fill="${t.muted}">current streak</text>
-      <text x="0" y="135" font-size="12" fill="${t.muted}">${esc(curSub)}</text>
-      <line x1="0" y1="150" x2="270" y2="150" stroke="${t.border}" stroke-width="1"/>
-      <text x="0" y="186" font-size="34" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">${streaks.longest}</text>
-      <text x="0" y="208" font-size="14" fill="${t.muted}">longest streak</text>
-      <text x="0" y="225" font-size="12" fill="${t.muted}">${esc(fmtDate(streaks.longestStart))} – ${esc(fmtDate(streaks.longestEnd))}</text>
+    <g transform="translate(968, 70)">
+      <text x="0" y="0" font-size="36" font-weight="700" fill="${t.text}">${ghData.totalContributions}</text>
+      <text x="0" y="26" font-size="17" fill="${t.muted}">total contributions</text>
+      <text x="0" y="46" font-size="14" fill="${t.muted}">${esc(rangeText)}</text>
+      <line x1="0" y1="62" x2="270" y2="62" stroke="${t.border}" stroke-width="1"/>
+      <text x="0" y="102" font-size="36" font-weight="700" fill="${t.text}">${streaks.current}</text>
+      <text x="0" y="126" font-size="17" fill="${t.muted}">current streak</text>
+      <text x="0" y="146" font-size="14" fill="${t.muted}">${esc(curSub)}</text>
+      <line x1="0" y1="162" x2="270" y2="162" stroke="${t.border}" stroke-width="1"/>
+      <text x="0" y="200" font-size="36" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">${streaks.longest}</text>
+      <text x="0" y="224" font-size="17" fill="${t.muted}">longest streak</text>
+      <text x="0" y="244" font-size="14" fill="${t.muted}">${esc(fmtDate(streaks.longestStart))} – ${esc(fmtDate(streaks.longestEnd))}</text>
     </g>
   `;
-  return wrapSvg(1280, 308, body, css, textAll);
+  return wrapSvg(1280, 326, body, css, textAll);
 }
 
 // Card 7: Projects heading + clickable half-width cards with mini activity grid & wrapped text
 async function renderProjectsHeading(mode) {
   const t = config.theme[mode];
   const body = `
-    <rect x="1" y="1" width="1278" height="58" rx="12" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="36" y="36" font-size="18" font-weight="700" fill="${t.text}">$ ls -l projects/</text>
-    <text x="1244" y="36" font-size="14" text-anchor="end" fill="${t.muted}">${config.projects.length} projects</text>
+    <rect x="1" y="1" width="1278" height="66" rx="12" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <text x="36" y="42" font-size="24" font-weight="700" fill="${t.text}">$ ls -l projects/</text>
+    <text x="1244" y="42" font-size="17" text-anchor="end" fill="${t.muted}">${config.projects.length} projects</text>
   `;
-  return wrapSvg(1280, 60, body, '', `$ ls -l projects/ ${config.projects.length} projects`);
+  return wrapSvg(1280, 68, body, '', `$ ls -l projects/ ${config.projects.length} projects`);
 }
 
-function wrapText(text, maxChars = 54, maxLines = 3) {
+function wrapText(text, maxChars = 46, maxLines = 3) {
   const words = String(text).split(/\s+/);
   const lines = [];
   let line = '';
@@ -624,47 +624,47 @@ async function renderProject(p, mode, index = 0) {
     }
   }
 
-  const lines = wrapText(p.description, 52, 3);
-  const descSvg = `<text x="36" y="88" font-size="14" fill="${t.muted}">${lines.map((l, i) => `<tspan x="36" dy="${i === 0 ? 0 : 21}">${esc(l)}</tspan>`).join('')}</text>`;
+  const lines = wrapText(p.description, 45, 3);
+  const descSvg = `<text x="36" y="92" font-size="17" fill="${t.muted}">${lines.map((l, i) => `<tspan x="36" dy="${i === 0 ? 0 : 24}">${esc(l)}</tspan>`).join('')}</text>`;
 
   // Language dot inline before tag pills
-  const langW = Math.max(66, p.language.length * 9 + 24);
+  const langW = Math.max(76, p.language.length * 10 + 28);
   const langSvg = `
-    <rect x="36" y="159" width="12" height="12" rx="3" fill="${t.levels[mode === 'dark' ? 3 : 4]}"/>
-    <text x="56" y="170" font-size="13" fill="${t.muted}">${esc(p.language)}</text>
+    <rect x="36" y="176" width="13" height="13" rx="3" fill="${t.levels[mode === 'dark' ? 3 : 4]}"/>
+    <text x="58" y="188" font-size="15" fill="${t.muted}">${esc(p.language)}</text>
   `;
   let tx = 36 + langW + 14;
   const tags = p.tags.map(tag => {
-    const w = Math.max(58, tag.length * 8.5 + 22);
-    const svg = `<rect x="${tx}" y="152" width="${w}" height="26" rx="7" fill="${t.levels[0]}" stroke="${t.border}"/>
-      <text x="${tx + w / 2}" y="169" font-size="12" text-anchor="middle" fill="${t.text}">${esc(tag)}</text>`;
+    const w = Math.max(66, tag.length * 9.5 + 24);
+    const svg = `<rect x="${tx}" y="168" width="${w}" height="28" rx="7" fill="${t.levels[0]}" stroke="${t.border}"/>
+      <text x="${tx + w / 2}" y="187" font-size="14" text-anchor="middle" fill="${t.text}">${esc(tag)}</text>`;
     tx += w + 8;
     return svg;
   }).join('');
 
   const body = `
-    <rect x="1" y="1" width="628" height="198" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="36" y="48" font-size="21" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">${esc(p.name)}</text>
+    <rect x="1" y="1" width="628" height="218" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <text x="36" y="50" font-size="24" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">${esc(p.name)}</text>
     ${miniGrid}
     ${descSvg}
     ${langSvg}
     ${tags}
   `;
-  return wrapSvg(630, 200, body, '', p.name + p.description + p.language + p.tags.join(''));
+  return wrapSvg(630, 220, body, '', p.name + p.description + p.language + p.tags.join(''));
 }
 
-// Card 8: Link button (300x68)
+// Card 8: Link button (300x72)
 async function renderLink(link, mode) {
   const t = config.theme[mode];
   const body = `
-    <rect x="1" y="1" width="298" height="66" rx="12" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <g transform="translate(82, 22) scale(1)" color="${t.levels[mode === 'dark' ? 3 : 4]}">${iconPath(link.icon)}</g>
-    <text x="118" y="40" font-size="18" font-weight="700" fill="${t.text}">${esc(link.name)}</text>
+    <rect x="1" y="1" width="298" height="70" rx="12" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <g transform="translate(70, 24) scale(1.05)" color="${t.levels[mode === 'dark' ? 3 : 4]}">${iconPath(link.icon)}</g>
+    <text x="110" y="44" font-size="21" font-weight="700" fill="${t.text}">${esc(link.name)}</text>
   `;
-  return wrapSvg(300, 68, body, '', link.name);
+  return wrapSvg(300, 72, body, '', link.name);
 }
 
-// Card 9: Footer (1280x120) — full-width progress bar + 100% + Everything up-to-date
+// Card 9: Footer (1280x136) — full-width progress bar + 100% + Everything up-to-date
 async function renderFooter(mode) {
   const t = config.theme[mode];
   const segs = 46;
@@ -672,22 +672,22 @@ async function renderFooter(mode) {
   for (let i = 0; i < segs; i++) {
     const isTip = i >= segs - 4;
     const fill = isTip ? t.levels[4] : t.levels[3];
-    bar += `<rect x="${36 + i * 21}" y="52" width="17" height="18" rx="3" fill="${fill}" class="seg" style="animation-delay:${(i * 0.035).toFixed(3)}s"/>`;
+    bar += `<rect x="${36 + i * 21}" y="60" width="17" height="19" rx="3" fill="${fill}" class="seg" style="animation-delay:${(i * 0.035).toFixed(3)}s"/>`;
   }
   const css = `
     .seg { animation: load 10s ease-in-out infinite; }
     @keyframes load { 0% { opacity: 0.18; } 18%, 85% { opacity: 1; } 96%, 100% { opacity: 0.18; } }
   `;
   const body = `
-    <rect x="1" y="1" width="1278" height="118" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
-    <text x="36" y="34" font-size="16" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">$</text>
-    <text x="52" y="34" font-size="16" font-weight="700" fill="${t.text}">git push origin main</text>
+    <rect x="1" y="1" width="1278" height="134" rx="16" fill="${t.bg}" stroke="${t.border}" stroke-width="2"/>
+    <text x="36" y="40" font-size="22" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">$</text>
+    <text x="58" y="40" font-size="22" font-weight="700" fill="${t.text}">git push origin main</text>
     ${bar}
-    <text x="${36 + segs * 21 + 8}" y="66" font-size="14" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">100%</text>
-    <rect x="36" y="84" width="13" height="13" rx="3" fill="${t.levels[4]}"/>
-    <text x="58" y="96" font-size="15" font-weight="700" fill="${t.text}">Everything up-to-date</text>
+    <text x="${36 + segs * 21 + 10}" y="76" font-size="17" font-weight="700" fill="${t.levels[mode === 'dark' ? 3 : 4]}">100%</text>
+    <rect x="36" y="96" width="15" height="15" rx="3" fill="${t.levels[4]}"/>
+    <text x="62" y="110" font-size="20" font-weight="700" fill="${t.text}">Everything up-to-date</text>
   `;
-  return wrapSvg(1280, 120, body, css, '$ git push origin main 100% Everything up-to-date');
+  return wrapSvg(1280, 136, body, css, '$ git push origin main 100% Everything up-to-date');
 }
 
 // Render all cards in light and dark
